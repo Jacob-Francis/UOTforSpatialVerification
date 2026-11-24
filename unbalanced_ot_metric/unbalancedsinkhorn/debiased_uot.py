@@ -12,21 +12,8 @@ where m(.) is total mass. The last term is the mass correction for the unbalance
 case (Séjourné et al., "Sinkhorn divergences for unbalanced optimal transport").
 S_eps(alpha, alpha) = 0, and S_eps is what the verification scores use.
 
-NOTE: numpy, pytest and ThreadPoolExecutor are imported below but not used.
-Importing pytest here makes pytest a runtime dependency of the package (it is
-also listed in setup.py's install_requires). Stage 2 clean-up.
-
-NOTE: `from unbalancedsinkhorn import UnbalancedOT` imports this package by its
-installed name, from inside itself. It works because the package __init__ imports
-unbalancedot before this module; `from .unbalancedot import UnbalancedOT` would be
-the usual form.
 """
-import numpy as np
-import torch
-from unbalancedsinkhorn import UnbalancedOT
-import pytest
-from concurrent.futures import ThreadPoolExecutor
-
+from .unbalancedot import UnbalancedOT
 
 class DebiasedUOT(UnbalancedOT):
     """
